@@ -1,0 +1,31 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.0.2, pluggy-1.6.0
+rootdir: C:\Users\anudeep\Desktop\luna_v1
+collected 14 items
+
+tests\test_search_reader.py F........FF...                               [100%]
+
+================================== FAILURES ===================================
+_______________________ test_brave_search_finds_article _______________________
+tests\test_search_reader.py:61: in test_brave_search_finds_article
+    assert result == "https://techcrunch.com/2024/ai-news"
+E   AssertionError: assert None == 'https://techcrunch.com/2024/ai-news'
+------------------------------ Captured log call ------------------------------
+ERROR    modules.search_reader:search_reader.py:37 BRAVE_API_KEY not found in environment.
+____________________ test_search_and_summarize_registered _____________________
+tests\test_search_reader.py:142: in test_search_and_summarize_registered
+    assert "extract_first_result" in registry.list_names()
+E   AssertionError: assert 'extract_first_result' in ['open_website', 'open_application', 'get_time', 'get_date', 'list_tools', 'summarize_webpage', ...]
+E    +  where ['open_website', 'open_application', 'get_time', 'get_date', 'list_tools', 'summarize_webpage', ...] = list_names()
+E    +    where list_names = <ToolRegistry tools=['open_website', 'open_application', 'get_time', 'get_date', 'list_tools', 'summarize_webpage', 'search_and_summarize']>.list_names
+____________________ test_search_and_summarize_brave_flow _____________________
+tests\test_search_reader.py:155: in test_search_and_summarize_brave_flow
+    assert "https://techcrunch.com/ai-article" in result
+E   AssertionError: assert 'https://techcrunch.com/ai-article' in 'Could not find any search results for that query.'
+------------------------------ Captured log call ------------------------------
+ERROR    modules.search_reader:search_reader.py:81 Searx search API error: 403 Client Error: Forbidden for url: https://searx.be/search?q=AI+news&format=json&language=en
+=========================== short test summary info ===========================
+FAILED tests/test_search_reader.py::test_brave_search_finds_article - Asserti...
+FAILED tests/test_search_reader.py::test_search_and_summarize_registered - As...
+FAILED tests/test_search_reader.py::test_search_and_summarize_brave_flow - As...
+======================== 3 failed, 11 passed in 2.48s =========================

@@ -1,0 +1,26 @@
+# Environment variables (secrets)
+.env
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Pytest cache
+.pytest_cache/
+
+# Logs
+logs/
+
+# Audio recordings (runtime data)
+recordings/
+
+# OS files
+.DS_Store
+Thumbs.db
